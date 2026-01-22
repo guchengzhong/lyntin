@@ -1,0 +1,38 @@
+# 灵听 (Lyntin) 核心配置文件
+
+app:
+  version: "0.1.0"
+  language: "zh-CN"
+
+magic_mode:
+  # 魔法模式唤醒词，支持用户自定义
+  wake_word: "灵听"
+  # 意图识别的确信度阈值
+  confidence_threshold: 0.8
+
+models:
+  stt_engine: "faster-whisper"
+  llm_provider: "openai"  # 或 deepseek, local 等
+
+# 音频捕获配置
+audio:
+  sample_rate: 16000      # 采样率 (Hz)
+  channels: 1             # 音频通道数（1=单声道, 2=立体声）
+  blocksize: 1024         # 每次读取的音频帧数
+  vad_threshold: 0.01     # VAD 能量阈值 (0.0-1.0)
+  silence_duration: 0.5   # 静音持续时长（秒）
+
+# STT 语音识别配置
+stt:
+  model_size: "base"  # tiny, base, small, medium, large-v3
+  device: "cpu"       # cpu 或 cuda
+  compute_type: "int8"  # int8, float16, float32
+  language: "zh"      # 识别语言
+  chunk_duration: 2.0 # 实时转录的音频块持续时长（秒）
+
+# 听写模式 - 指令匹配配置
+dictation:
+  # 指令匹配确信度阈值
+  instruction_threshold: 0.75
+  # 语义模型 (sentence-transformers)
+  embedding_model: "paraphrase-multilingual-MiniLM-L12-v2"
